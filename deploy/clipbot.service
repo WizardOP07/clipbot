@@ -1,0 +1,27 @@
+[Unit]
+Description=ClipBot (clipping automation + Telegram approval)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=clipbot
+WorkingDirectory=/opt/clipbot
+Environment=TZ=Asia/Kolkata
+Environment=PYTHONUNBUFFERED=1
+# keep yt-dlp current (YouTube changes often); "-" = don't fail if offline
+ExecStartPre=-/opt/clipbot/.venv/bin/pip install -q -U yt-dlp
+ExecStart=/opt/clipbot/.venv/bin/python main.py
+Restart=always
+RestartSec=30
+
+# Be polite to BotixDigital on the same server:
+# low CPU/disk priority (uses idle CPU, backs off when the store is busy)
+Nice=15
+CPUWeight=20
+IOWeight=20
+# hard memory cap: if ClipBot goes over, only ClipBot is killed and restarted, never the store
+MemoryMax=700M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+.env
+config.yaml
+secrets/*
+!secrets/README.txt
+*.db
+*.sqlite
+__pycache__/
+*.pyc
+.venv/
+venv/
+cookies.txt
+*.mp4

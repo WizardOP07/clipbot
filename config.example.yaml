@@ -1,0 +1,78 @@
+# ClipBot config. Copy this file to config.yaml and edit it.
+# Secrets (API keys, tokens) go in .env, not here.
+
+claude_model: claude-sonnet-5-5   # model that picks moments and writes hooks
+timezone: Asia/Kolkata
+
+scan_every_hours: 3          # how often to check source channels for new videos
+max_source_minutes: 240      # skip source videos longer than this
+min_source_minutes: 4        # skip Shorts / very short videos
+
+opus:
+  enabled: true
+  monthly_clip_budget: 80    # Opus API bills at least 10 credits per project; after this many clips/month we switch to local rendering
+  brand_template_id: ""      # optional: your OpusClip brand template id (captions style)
+
+keep_clip_files_days: 10     # delete video files of posted/rejected clips after this many days
+
+local_render:
+  enabled: true              # set false on a small VPS (1-2 GB RAM): Whisper can starve your other apps
+  whisper_model: small       # tiny / base / small / medium. "medium" is much better for Hindi but slower
+  device: cpu                # "cuda" if you have an NVIDIA GPU
+
+accounts:
+  chess_en:
+    label: "Chess (English, US/UK)"
+    language: en
+    niche: >
+      Chess. Viewers are casual-to-serious chess fans in the US and UK. Best moments: brilliant
+      sacrifices, blunders by strong players, trash talk, rage/tilt, unbelievable comebacks,
+      funny streamer reactions, famous-player drama. Always give one line of context so a
+      non-follower understands the stakes (who is playing, what is at stake).
+    layout: blur             # blur = full frame centred on a blurred background (keeps the board visible). crop = centre crop
+    caption_font: "Arial Black"
+    clips_per_day: 3         # how many new clips to send you for review each day
+    post_times: ["05:30", "07:30", "23:30"]   # IST. 05:30-07:30 = US evening, 23:30 = UK evening / US afternoon
+    max_clip_seconds: 60
+    youtube_category_id: "20"   # Gaming
+    hashtags: "#chess #chesstok #shorts"
+    platforms:
+      youtube: true
+      instagram: true
+      facebook: true
+    sources:                 # YouTube channel handles. Edit freely.
+      - "@GothamChess"
+      - "@GMHikaru"
+      - "@AnnaCramling"
+      - "@BotezLive"
+      - "@chess"
+    topic_filter: []         # empty = any video from these channels
+
+  podcast_hi:
+    label: "Hindi study / career podcasts"
+    language: hi
+    niche: >
+      Hindi/Hinglish podcasts and talks about IIT-JEE, studying, toppers, careers, science,
+      space/ISRO, startups by IITians, exam pressure and motivation. Viewers are Indian
+      students (16-24). Best moments: surprising facts, honest stories of failure and
+      comeback, strong opinions about exams/education, practical study advice, emotional
+      moments. Avoid politics and religion.
+    layout: crop
+    caption_font: "Nirmala UI"   # Windows font that supports Devanagari
+    clips_per_day: 3
+    post_times: ["13:00", "19:00", "21:30"]
+    max_clip_seconds: 60
+    youtube_category_id: "27"   # Education
+    hashtags: "#jee #iit #podcast #shorts"
+    platforms:
+      youtube: true
+      instagram: true
+      facebook: true
+    sources:
+      - "@rajshamani"
+      - "@PhysicsWallah"
+      - "@mohakmangal"
+      - "@NitishRajput"
+      - "@SandeepSeminars"
+    topic_filter: ["IIT", "JEE", "NEET", "exam", "study", "student", "topper", "career",
+                   "science", "ISRO", "space", "college", "physics", "maths", "startup"]
